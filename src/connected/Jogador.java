@@ -46,7 +46,26 @@ public abstract class Jogador {
     }
     
     
-    public 
+    public boolean verificaLetras(String palavra){
+        List<Character> copiaBandeja = new ArrayList<>(bandeja);
+        palavra = palavra.toUpperCase();
+        for(int i = 0; i < palavra.length(); i++){
+           Character letra = palavra.charAt(i);
+           if(!copiaBandeja.contains(letra)){
+               return false;
+           }else{
+               copiaBandeja.remove(letra);
+           }
+        }
+            
+            return true;
+    }
+    
+    public List<Character> sorteioPalavras(int tamanhoBandeja){
+        for (Map.Entry<Integer, String> entry : map.entrySet()) {
+            System.out.println(entry.getKey() + ": " + entry.getValue());
+        }
+    }
     
     
     
