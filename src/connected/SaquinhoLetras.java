@@ -15,10 +15,10 @@ import java.util.Map;
  */
 public class SaquinhoLetras {
     
-    private static List<Character> saquinhoDeLetras;
+    private List<Character> listaLetras;
+    private static final Map<Character, Integer> frequencia = new HashMap<>();
     
-    private void montarSaquinho() {
-    Map<Character, Integer> frequencia = new HashMap<>();
+    public static void montarSaquinho() {
     frequencia.put('A', 14);
     frequencia.put('E', 11);
     frequencia.put('O', 10);
@@ -44,15 +44,19 @@ public class SaquinhoLetras {
     frequencia.put('X', 1);
     frequencia.put('K', 1);
     frequencia.put('W', 1);
-    frequencia.put('Y', 1);
-
-    saquinhoDeLetras = new ArrayList<>();
-    for (Map.Entry<Character, Integer> par : frequencia.entrySet()) {
+    frequencia.put('Y', 1);   
+}
+    
+    public SaquinhoLetras(){
+        listaLetras = new ArrayList<>();
+        for (Map.Entry<Character, Integer> par : frequencia.entrySet()) {
         for (int i = 0; i < par.getValue(); i++) {
-            saquinhoDeLetras.add(par.getKey());
+            listaLetras.add(par.getKey());
         }
     }
-}
+    }
+    
+    
     
     
 }
