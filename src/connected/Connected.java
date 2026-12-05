@@ -4,12 +4,11 @@
  */
 package connected;
 
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.Random;
-import java.util.Set;
 
 /**
  *
@@ -19,22 +18,17 @@ public class Connected implements Jogo {
     
     private int rodadaAtual;
     private int pontos = 0;
-    private int tamanhoBandeja = 7;
     private ArrayList<Jogador> jogadores;
-    private Set<String> dicionarioJogo;
-    private List<Character> opcLetras;
+    private Dicionario dicionarioJogo;
     private Map<String, Jogador> donoPalavras;
     private Map<Character, Integer> valorLetras;
-    private List<Character> saquinhoDeLetras;
- 
-    private static final Random random = new Random();
+    
     
     
     public Connected(){
         jogadores = new ArrayList<>();
         donoPalavras = new HashMap<>();
-        opcLetras = new ArrayList<>(); 
-        saquinhoDeLetras = new ArrayList<>();
+        Dicionario dicionarioJogo = new Dicionario();
     }
     
     public ArrayList<Jogador> iniciarJogo(){
@@ -43,8 +37,19 @@ public class Connected implements Jogo {
         System.out.println("O Connected é um jogo 1v1 baseado em formar palavras com as letras disponíveis em sua bandeja");
         System.out.println("Vamos começar?");
         
-        return jogadores;
+        try{
+            dicionarioJogo.carregarPalavras();
+        }catch(IOException e){
+            System.out.println("Dicionário não pôde ser carregado, " + e.getMessage());
+            System.exit(1);
+        }
+        
+        return jogadores; //código beta (ainda preciso arrumar)
+        
 }
+    
+    
+    
     
     
     
