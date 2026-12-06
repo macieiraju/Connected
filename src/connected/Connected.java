@@ -7,8 +7,8 @@ package connected;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
+import java.util.Scanner;
 
 /**
  *
@@ -17,18 +17,18 @@ import java.util.Map;
 public class Connected implements Jogo {
     
     private int rodadaAtual;
-    private int pontos = 0;
     private ArrayList<Jogador> jogadores;
     private Dicionario dicionarioJogo;
     private Map<String, Jogador> donoPalavras;
-    private Map<Character, Integer> valorLetras;
+    private int idPersonagem;
+    Scanner teclado = new Scanner(System.in);
     
     
     
     public Connected(){
         jogadores = new ArrayList<>();
         donoPalavras = new HashMap<>();
-        Dicionario dicionarioJogo = new Dicionario();
+        dicionarioJogo = new Dicionario();
     }
     
     public ArrayList<Jogador> iniciarJogo(){
@@ -44,15 +44,85 @@ public class Connected implements Jogo {
             System.exit(1);
         }
         
-        return jogadores; //código beta (ainda preciso arrumar)
+        for(int i = 1; i <= 2; i++){
+            System.out.println("Jogador " + i + ",gostaríamos de saber seu nome! Pode nos dizer?");
+            String novoJogador = teclado.nextLine();
+            jogadores.add(new Jogador(novoJogador));
+        }
+        return jogadores;         
+    }
+    
+    public void jogarTurno(Jogador jogador){
+        jogador.montarBandeja();
+        System.out.println("Agora é a vez de: " + jogador.getNomePersonagem());
+        System.out.println("Sua bandeja: " + jogador.getBandeja());
         
-}
+        //recomendação IA: while com 3 tentativas, para não deixar um loop infinito de tentativas
+        int tentativas = 0;
+        
+        
+         while(tentativas < 3){
+             System.out.println("Digite uma palavra:");
+             String palavra = lerPalavra();
+             if(palavra.isEmpty()){
+                 System.out.println("Passou a vez!");
+                 return;
+             }
+             String erro = validarPalavra(jogador, palavra);
+             
+             if(erro != null){
+                 tentativas++;
+                 System.out.println(erro);
+                 System.out.println("Restam " + tentativas + " tentativas");
+             }else{
+                 int pontosRodada = jogador.calcularPontos(palavra);
+                 System.out.println("Pontos da palavra: " + pontosRodada);
+                 jogador.somarPontos(pontosRodada);
+                 jogador.removerLetraUsada(palavra);
+                 donoPalavras.put(palavra, jogador);
+
+                 System.out.println("Sua pontuação: " + jogador.getPontos());
+                 
+                 return;
+             }
+         }
+             System.out.println("Suas tentativas acabaram. Sinto muito!");
+         
+         
+    }
     
+    public String lerPalavra(){
+        String palavraDigitada = teclado.nextLine();
+        String palavraNormalizada = Dicionario.normalizarPalavra(palavraDigitada);
+        return palavraNormalizada;
+    }
     
+    public String validarPalavra(Jogador jogador, String palavraDigitada){
+        //verificações
+        if(!dicionarioJogo.existePalavra(palavraDigitada)){
+            return "Palavra não existe!";
+        }
+            
+        int pontosRodada = jogador.calcularPontos(palavraDigitada);
+        if(pontosRodada <= 0){
+            return "Nenhuma letra da bandeja foi utilizada!";
+            }
+            
+        if(donoPalavras.containsKey(palavraDigitada)){
+            return "Palavra já utilizada!";
+        }
+            
+         return null;   
+      
+    }
     
-    
-    
-    
-     
-    
-}
+    public void pontuacao(){
+        for(int i = 0; i < 3; i++){
+            System.out.println("RODADA " + i);
+            for(Jogador j : jogadores ){
+                jogarTurno(j);
+            }
+        }
+    }
+ 
+} 
