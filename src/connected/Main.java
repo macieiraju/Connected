@@ -19,7 +19,10 @@ public class Main {
         // TODO code application logic here
         
         Scanner teclado = new Scanner(System.in);
-        Connected jogo = new Connected()
+        Connected jogo = new Connected();
+        
+        jogo.iniciarJogo();
+        jogo.jogarPartida();
     }
     
 }
