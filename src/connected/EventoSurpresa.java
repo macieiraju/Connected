@@ -16,6 +16,10 @@ import java.util.Set;
  */
 public class EventoSurpresa {
     
+    //uma enum é um tipo no qual declaramos um conjunto de valores constantes pré-definidos (DevMedia).
+    // os tipos de evento são um conjunto fechado e fixo (justamente o uso do enum)
+    // usar constantes ajuda com a legibilidade do código; quando eu consigo ler o return retornando (return retornando kk)
+    // algo explícito como LETRA_OBRIGATORIA, eu entendo exatamente oq o código executa mesmo se passar mt tempo sem ver ele
     public enum Tipo {
         LETRA_OBRIGATORIA,
         DOBRO_PONTOS,
@@ -45,28 +49,22 @@ public class EventoSurpresa {
     
     
     public static EventoSurpresa sortear(
-        List<Character> bandeja1,
-        List<Character> bandeja2) {
-        
-        Set<Character> letrasComuns = new LinkedHashSet<>(bandeja1);
-        letrasComuns.retainAll(new LinkedHashSet<>(bandeja2));
+        List<Character> bandeja1, List<Character> bandeja2) {
+        Set<Character> letrasComuns = new LinkedHashSet<>(bandeja1); //é usado para achar as letras comuns às duas bandeja
+        letrasComuns.retainAll(new LinkedHashSet<>(bandeja2)); //retainAll faz a interseção, que é necessária para o evento de letra obrigatória
         List<Character> comuns = new ArrayList<>(letrasComuns);
 
         int numero;
         
         do {
-        numero = criarNumeroAleatorio();
+            numero = criarNumeroAleatorio();
 
         }while (numero == 1 && comuns.isEmpty());
 
         switch (numero) {
             case 1:
-                char letraSorteada = comuns.get(
-                new Random().nextInt(comuns.size()));
-            return new EventoSurpresa(
-                Tipo.LETRA_OBRIGATORIA, letraSorteada);
-               
-
+                char letraSorteada = comuns.get(new Random().nextInt(comuns.size()));
+                return new EventoSurpresa(Tipo.LETRA_OBRIGATORIA, letraSorteada);
             case 2:
                 return new EventoSurpresa(Tipo.DOBRO_PONTOS, '\0');
                 

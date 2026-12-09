@@ -5,8 +5,10 @@
 package connected;
 
 import java.io.BufferedReader;
-import java.io.FileReader;
+import java.io.FileInputStream;
+import java.io.InputStreamReader;
 import java.io.IOException;
+import java.nio.charset.StandardCharsets;
 import java.text.Normalizer;
 import java.util.HashSet;
 import java.util.Set;
@@ -17,19 +19,21 @@ import java.util.Set;
  * @author julia
  */
 public class Dicionario {
-    private Set<String> palavras = new HashSet<>();
+    private Set<String> palavras = new HashSet<>(); //aqui "só" verificamos se a palavra existe, ent o Set funciona bem
+    //pq não um List? pq numa List, o contains percorreria a lista inteira a cada tentativa, o Set só responde se tem ou não, descartando possíveis palavras duplicadas
     
-    public void carregarPalavras() throws IOException{
-        try (BufferedReader br = new BufferedReader(new FileReader("palavras.txt"))) {
+    public void carregarPalavras() throws IOException {
+        //BufferedReader para ler o texto linha por linha
+        //FileInputStream para abrir o arquivo
+        //InputStreamReader para traduzir para texto
+        try (BufferedReader br = new BufferedReader(new InputStreamReader(new FileInputStream("dicionario_PT-BR.txt"), StandardCharsets.UTF_8))) {
             String linha;
             while ((linha = br.readLine()) != null) {
                 String palavraNormalizada = normalizarPalavra(linha);
-                if (!palavraNormalizada.isEmpty()){
-                     palavras.add(palavraNormalizada);
+                if (!palavraNormalizada.isEmpty()) {
+                    palavras.add(palavraNormalizada);
                 }
-               
             }
-        
         }
     }
     
@@ -44,7 +48,7 @@ public class Dicionario {
     
     public boolean existePalavra(String palavra){
         if(palavra == null){
-            return false;
+           return false;
         }
         String p = normalizarPalavra(palavra);
         return palavras.contains(p);

@@ -17,7 +17,7 @@ import java.util.Random;
 public class SaquinhoLetras {
     
     private List<Character> listaLetras;
-    private static final Map<Character, Integer> frequencia = new HashMap<>();
+    private static final Map<Character, Integer> frequencia = new HashMap<>(); //map usado para frequencia de letras, para um sorteio mais equilibrado
     private Random random = new Random();
     
     public SaquinhoLetras(){

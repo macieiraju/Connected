@@ -13,6 +13,9 @@ import java.util.ArrayList;
 public interface Jogo {
     ArrayList<Jogador> iniciarJogo();
     void jogarTurno(Jogador jogador);
-    //boolean jogoAcabou();
-   // static int criarNumeroAleatorio();
+    boolean jogoAcabou();
+    void prepararRodada();
+    void encerrarRodada();
+    void pontuacao();
+   // static int criarNumeroAleatorio(); foi criado na classe EventoSurpresa
 }

@@ -1,10 +1,11 @@
+
 /*
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Main.java to edit this template
  */
 package connected;
 
-import java.util.Scanner;
+import java.util.ArrayList;
 
 /**
  *
@@ -18,11 +19,20 @@ public class Main {
     public static void main(String[] args) {
         // TODO code application logic here
         
-        Scanner teclado = new Scanner(System.in);
         Connected jogo = new Connected();
-        
-        jogo.iniciarJogo();
-        jogo.jogarPartida();
+
+        ArrayList<Jogador> jogadores = jogo.iniciarJogo();
+
+        // loop de turnos
+        while (!jogo.jogoAcabou()) {
+            jogo.prepararRodada();
+            for (Jogador j : jogadores) {
+                jogo.jogarTurno(j);
+            }
+            jogo.encerrarRodada();
+        }
+
+        jogo.pontuacao();
     }
     
 }
